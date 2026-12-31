@@ -152,10 +152,12 @@ The validator checks:
 
 ## CLI tool
 
-The ecosystem CLI is a separate package. To contribute to the CLI:
+The ecosystem CLI lives in this repo under [`cli/`](cli/README.md) — a
+zero-dependency Node.js package (`@ecogenetic/ecosystem-cli`). To contribute:
 
-1. Clone the CLI repo: `ecogenetic/ecosystem-cli`
-2. Follow the CLI's contributing guide
+1. Read [cli/README.md](cli/README.md) for the command map and safety model
+2. Keep commands thin: each maps to an MCP tool or REST endpoint, and any new
+   write path must require an explicit `--confirm`
 3. Skills that use the CLI should reference it in their runbook
 
 ## Questions?

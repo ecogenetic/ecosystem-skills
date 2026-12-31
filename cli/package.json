@@ -1,0 +1,32 @@
+{
+  "name": "@ecogenetic/ecosystem-cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for ecosystem.ai — connect, score customers, generate projects and campaigns from your terminal",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ecogenetic/ecosystem-skills.git",
+    "directory": "cli"
+  },
+  "bin": {
+    "ecosystem": "./bin/ecosystem.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "ecosystem",
+    "ecosystem.ai",
+    "cli",
+    "mcp",
+    "recommendations",
+    "campaigns",
+    "agents"
+  ]
+}

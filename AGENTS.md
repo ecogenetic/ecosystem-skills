@@ -16,6 +16,14 @@ ecosystem-skills/
   assets/
     architecture.svg       # README architecture diagram
     skill-flow.svg         # README skill hand-off diagram
+  cli/
+    package.json           # @ecogenetic/ecosystem-cli (zero deps, Node 18+)
+    bin/ecosystem.js       # CLI entry point
+    src/
+      commands.js          # command implementations
+      mcp.js               # MCP JSON-RPC client
+      config.js            # ~/.ecosystem/config.json (mode 600)
+    README.md              # CLI usage
   skills/
     _template/             # starter template for new skills
       SKILL.md

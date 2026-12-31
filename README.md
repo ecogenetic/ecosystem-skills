@@ -165,24 +165,40 @@ The campaign then goes through the two-level approval path (Gate 1 technical rea
 
 ## CLI Tool
 
-The ecosystem CLI provides a command-line interface for common operations:
+The `ecosystem` CLI is a zero-dependency Node.js interface to your instance — the same MCP tools and REST API the skills use, from your terminal. Requires Node.js 18+.
 
 ```bash
-# Install
-npm install -g @ecogenetic/ecosystem-cli
+# Install from a clone of this repo (npm package pending publication)
+npm install -g ./cli
 
-# Connect to your instance
+# Connect to your instance (saved to ~/.ecosystem/config.json, mode 600)
 ecosystem connect --url https://your-instance.ecosystem.ai --key ewb_public_...
 
+# Verify the connection
+ecosystem status
+
 # List deployments
-ecosystem deployments list
+ecosystem deployments
 
 # Score a customer
 ecosystem score --deployment bank_recommender --customer 12345
 
-# Generate a campaign
-ecosystem generate campaign --template recommender
+# Send feedback on a score (uuid + winning offer come from the score result)
+ecosystem feedback --deployment bank_recommender --uuid <uuid> --offer <offer>
+
+# List solution templates, then generate a project from one
+ecosystem templates
+ecosystem generate project --template recommender --confirm
+
+# Plan a campaign from a prompt; --confirm creates it
+ecosystem generate campaign --prompt "recommend offers from customers.my_collection on bank_recommender" \
+  --database customers --collection my_collection --confirm
+
+# Call any MCP tool directly
+ecosystem call list_deployments
 ```
+
+Writes are never confirmed implicitly: `generate` without `--confirm` prints the plan and clarifying questions and stops. Environment variables `ECOSYSTEM_URL` and `ECOSYSTEM_API_KEY` override the saved config. Full usage: [cli/README.md](cli/README.md).
 
 ## Contributing
 
