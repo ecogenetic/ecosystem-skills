@@ -2,12 +2,17 @@
 
 Zero-dependency command-line interface for [ecosystem.ai](https://ecosystem.ai). Talks to your Workbench over the same MCP and REST surfaces the agent skills use.
 
-Requires **Node.js 18+** (uses global `fetch`). No other dependencies.
+Requires **Node.js 22+** (uses global `fetch`; 22 is the oldest still-patched LTS line). No other dependencies.
 
 ## Install
 
 ```bash
-# From a clone of the ecosystem-skills repo
+npm install -g @ecogenetic/ecosystem-cli
+```
+
+Or from a clone of the ecosystem-skills repo (development):
+
+```bash
 npm install -g ./cli
 ```
 

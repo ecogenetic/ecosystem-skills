@@ -165,10 +165,12 @@ The campaign then goes through the two-level approval path (Gate 1 technical rea
 
 ## CLI Tool
 
-The `ecosystem` CLI is a zero-dependency Node.js interface to your instance — the same MCP tools and REST API the skills use, from your terminal. Requires Node.js 18+.
+The `ecosystem` CLI is a zero-dependency Node.js interface to your instance — the same MCP tools and REST API the skills use, from your terminal. Requires Node.js 22+.
 
 ```bash
-# Install from a clone of this repo (npm package pending publication)
+# Install
+npm install -g @ecogenetic/ecosystem-cli
+# Or run from a clone of this repo (development)
 npm install -g ./cli
 
 # Connect to your instance (saved to ~/.ecosystem/config.json, mode 600)
