@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "description": "REST API endpoints mapped to ecosystem-skills",
+  "total_endpoints": 194,
+  "groups": {
+    "public-campaigns": {
+      "count": 44,
+      "skills": ["campaign-manage", "campaign-propose", "campaign-generate", "campaign-channels", "outreach-build", "campaign-tracking"]
+    },
+    "public-ontology": {
+      "count": 44,
+      "skills": ["ontology-manage", "ontology-mappings", "ontology-query"]
+    },
+    "public-two-tower": {
+      "count": 14,
+      "skills": ["two-tower"]
+    },
+    "public-lora": {
+      "count": 13,
+      "skills": ["lora"]
+    },
+    "public-data-management": {
+      "count": 12,
+      "skills": ["data-import", "data-query", "data-schema"]
+    },
+    "public-simulations": {
+      "count": 10,
+      "skills": ["simulation"]
+    },
+    "mcp": {
+      "count": 10,
+      "skills": ["all skills use MCP"]
+    },
+    "public-networks": {
+      "count": 9,
+      "skills": ["network-selector"]
+    },
+    "public-interaction-personality": {
+      "count": 8,
+      "skills": ["interaction-personality"]
+    },
+    "public-entities": {
+      "count": 6,
+      "skills": ["entity-crud"]
+    },
+    "public-spend-personality": {
+      "count": 5,
+      "skills": ["spend-personality"]
+    },
+    "public-analytics": {
+      "count": 4,
+      "skills": ["analytics-dashboard"]
+    },
+    "public-catalogs": {
+      "count": 3,
+      "skills": ["entity-crud"]
+    },
+    "public-batch-scoring": {
+      "count": 2,
+      "skills": ["batch-scoring"]
+    },
+    "public-models": {
+      "count": 2,
+      "skills": ["algorithm-recommend"]
+    },
+    "public-health": {
+      "count": 1,
+      "skills": ["workbench-explore"]
+    },
+    "public-auth": {
+      "count": 1,
+      "skills": ["workbench-explore"]
+    },
+    "public-jobs": {
+      "count": 1,
+      "skills": ["batch-scoring", "enrichment"]
+    },
+    "public-me": {
+      "count": 1,
+      "skills": ["api-discover"]
+    },
+    "public-predictions": {
+      "count": 1,
+      "skills": ["score-customer"]
+    },
+    "public-money-personality": {
+      "count": 1,
+      "skills": ["money-personality"]
+    },
+    "public-sentimental-equilibrium": {
+      "count": 1,
+      "skills": ["sentimental-equilibrium"]
+    }
+  }
+}

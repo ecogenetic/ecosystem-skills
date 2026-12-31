@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ecosystem Connection",
+  "description": "User connection configuration for ecosystem.ai skills",
+  "type": "object",
+  "required": ["server_url", "credential"],
+  "properties": {
+    "server_url": {
+      "type": "string",
+      "description": "Base URL of the ecosystem Workbench instance",
+      "examples": ["https://mybank.ecosystem.ai", "http://localhost:8080"]
+    },
+    "credential": {
+      "type": "string",
+      "description": "API key or JWT for authentication",
+      "examples": ["ewb_public_...", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."]
+    },
+    "installation_path": {
+      "type": "string",
+      "description": "Path to local ecosystem installation (optional, for local installs only)",
+      "examples": ["/opt/ecosystem", "~/ecosystem-server"]
+    }
+  }
+}

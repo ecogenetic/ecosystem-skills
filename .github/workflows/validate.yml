@@ -1,0 +1,26 @@
+name: Validate Skills
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'meta-data/**'
+      - 'tools/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'skills/**'
+      - 'meta-data/**'
+      - 'tools/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Run validation
+        run: |
+          chmod +x tools/validate-skills.sh
+          ./tools/validate-skills.sh

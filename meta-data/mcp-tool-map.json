@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "description": "MCP tools mapped to ecosystem-skills",
+  "total_tools": 115,
+  "groups": {
+    "platform": {
+      "count": 5,
+      "tools": ["list_api_catalog", "describe_environment", "explain_workbench", "search_product", "describe_workbench"],
+      "skills": ["workbench-explore", "api-discover"]
+    },
+    "algorithms": {
+      "count": 16,
+      "tools": ["recommend_algorithm", "explain_algorithms", "explain_convergence", "explain_runtime", "list_runtime_testing_suites", "get_runtime_testing_suite", "analyze_runtime_testing", "plan_runtime_testing", "start_runtime_testing_run", "list_runtime_testing_runs", "get_runtime_testing_run", "cancel_runtime_testing_run", "close_runtime_testing_run", "compare_runtime_testing_runs", "get_runtime_testing_artifact", "delete_runtime_testing_suite"],
+      "skills": ["algorithm-recommend", "runtime-testing"]
+    },
+    "entities": {
+      "count": 5,
+      "tools": ["entity", "count_records", "explain_entity", "get_record", "inspect_entity"],
+      "skills": ["entity-crud"]
+    },
+    "data": {
+      "count": 3,
+      "tools": ["create_ontology_from_data_source", "generate_ontology_query", "query_data_via_ontology"],
+      "skills": ["ontology-manage", "ontology-query"]
+    },
+    "enrichment": {
+      "count": 6,
+      "tools": ["date_enrich", "mcc_enrich", "get_enrichment_job", "personality_drift", "test_prompt_enrichment", "run_prompt_enrichment"],
+      "skills": ["enrichment", "intervention-messages"]
+    },
+    "ontology": {
+      "count": 14,
+      "tools": ["describe_ontology", "create_ontology", "update_ontology", "delete_ontology", "list_ontology_mappings", "suggest_ontology_mappings", "suggest_ontology_mappings_multi", "create_ontology_mapping", "update_ontology_mapping", "delete_ontology_mapping", "resolve_ontology_term", "get_ontology_session_manifest", "browse_semantics", "resolve_semantics"],
+      "skills": ["ontology-manage", "ontology-mappings", "ontology-query"]
+    },
+    "deployments": {
+      "count": 5,
+      "tools": ["list_deployments", "get_deployment_info", "score_customer", "send_feedback", "get_deployment_schema"],
+      "skills": ["score-customer", "batch-scoring"]
+    },
+    "campaigns": {
+      "count": 16,
+      "tools": ["list_campaign_channel_catalog", "get_campaign_channels", "set_campaign_channel_selection", "campaign_list", "campaign_get", "campaign_readiness", "campaign_calendar_runs", "campaign_approvals_status", "campaign_results", "campaign_propose_update", "campaign_propose_launch", "campaign_propose_stop", "campaign_generation_start", "campaign_generation_continue", "campaign_generation_get_draft", "campaign_generation_proposal"],
+      "skills": ["campaign-manage", "campaign-propose", "campaign-generate", "campaign-channels"]
+    },
+    "outreach": {
+      "count": 6,
+      "tools": ["list_outreach_templates", "inspect_outreach_campaign", "build_outreach_campaign", "configure_outreach_campaign", "run_outreach_campaign", "get_outreach_run_status"],
+      "skills": ["outreach-build"]
+    },
+    "ml": {
+      "count": 12,
+      "tools": ["list_network_selector_configs", "explain_network_selector", "plan_network_selector", "validate_network_selector", "save_network_selector", "fix_network_selector", "assign_network_selector", "unassign_network_selector", "clone_network_selector", "remove_network_selector", "test_network_selector", "predictor_aggregator"],
+      "skills": ["network-selector"]
+    },
+    "simulation": {
+      "count": 9,
+      "tools": ["explain_simulation", "start_simulation_run", "cancel_simulation_run", "get_simulation_run_status", "get_simulation_logs", "get_simulation_results", "explain_simulation_result", "get_simulation_config", "upsert_simulation_config"],
+      "skills": ["simulation"]
+    },
+    "agents": {
+      "count": 4,
+      "tools": ["list_catalog_agents", "select_catalog_agent", "clear_catalog_agent", "explain_catalog_agent"],
+      "skills": ["catalog-agents"]
+    },
+    "other": {
+      "count": 14,
+      "tools": ["call_endpoint", "list_entities", "get_related", "resolve_deep_link", "update_current_form", "list_custom_channel_modules", "list_ontologies", "check_generate_intent", "analyze_generate", "execute_generate", "generate_solution_template", "generate_project_setup_notebook", "list_intervention_principles", "generate_intervention_messages"],
+      "skills": ["campaign-generate", "intervention-messages"]
+    }
+  }
+}
