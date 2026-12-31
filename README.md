@@ -14,40 +14,56 @@ Every skill connects to your ecosystem.ai Workbench instance. You provide your s
 
 ## How Skills Work Together
 
-```
-                         ┌──────────────────────────────────────────────┐
-                         │   ecosystem-skills (this repo)              │
-                         │   115 MCP tools · 194 REST paths           │
-                         └──────────────────────┬───────────────────────┘
-                                                │
-                    ┌─────────────────────────────┼─────────────────────────────┐
-                    │                             │                             │
-              ┌─────┴─────┐                ┌──────┴──────┐              ┌──────┴──────┐
-              │  MCP /mcp │                │ Public API  │              │  Workbench  │
-              │ 115 tools │                │ /public/v1  │              │ me.eco.ai   │
-              │ 7 resources│               │ 194 paths   │              │  operator UI │
-              │ 7 prompts  │                │             │              │              │
-              └─────┬─────┘                └──────┬──────┘              └──────┬──────┘
-                    │                             │                             │
-                    └─────────────────────────────┼─────────────────────────────┘
-                                                  │
-                    ┌─────────────────────────────┼─────────────────────────────┐
-                    │                             │                             │
-              ┌─────┴─────┐                ┌──────┴──────┐              ┌──────┴──────┐
-              │ MongoDB   │                │ Pulse       │              │ Domain      │
-              │ (data)    │                │ Responder   │              │ Catalog     │
-              │ ecosystem │                │ (inference) │              │ (ontology)  │
-              │ _meta     │                │             │              │             │
-              └───────────┘                └─────────────┘              └─────────────┘
+```mermaid
+flowchart TB
+    subgraph skills["🧩 ecosystem-skills (this repo)"]
+        S["24 agent skills · 115 MCP tools · 194 REST paths"]
+    end
+
+    subgraph interfaces["Interfaces — one credential, one session"]
+        MCP["MCP /mcp<br/>115 tools · 7 resources · 7 prompts"]
+        API["Public API /public/v1<br/>194 paths"]
+        WB["Workbench UI<br/>me.ecosystem.ai · operator surface"]
+    end
+
+    subgraph backend["Your ecosystem.ai installation"]
+        DB[("MongoDB<br/>ecosystem_meta · master")]
+        RT["Pulse Responder<br/>sub-50ms inference"]
+        DC["Domain Catalog<br/>ontologies · industries"]
+    end
+
+    S --> MCP
+    S --> API
+    S --> WB
+    MCP --> DB
+    MCP --> RT
+    API --> DB
+    API --> RT
+    WB --> DB
+    RT --> DC
+
+    style skills fill:#0c0d0e,stroke:#00aeef,color:#fff
+    style MCP fill:#00aeef,stroke:#00aeef,color:#fff
+    style API fill:#00aeef,stroke:#00aeef,color:#fff
+    style WB fill:#00aeef,stroke:#00aeef,color:#fff
+    style DB fill:#1a1d24,stroke:#00aeef,color:#fff
+    style RT fill:#1a1d24,stroke:#00aeef,color:#fff
+    style DC fill:#1a1d24,stroke:#00aeef,color:#fff
 ```
 
 Skills hand work to each other:
 
-```
-algorithm-recommend → score-customer, batch-scoring
-campaign-generate → campaign-manage, campaign-propose
-ontology-manage → ontology-mappings → ontology-query
-entity-crud → data-import → enrichment
+```mermaid
+flowchart LR
+    AR[algorithm-recommend] --> SC[score-customer]
+    AR --> BS[batch-scoring]
+    CG[campaign-generate] --> CM[campaign-manage]
+    CM --> CP[campaign-propose]
+    OM[ontology-manage] --> OMP[ontology-mappings]
+    OMP --> OQ[ontology-query]
+    EC[entity-crud] --> DI[data-import]
+    DI --> EN[enrichment]
+    EN --> SC
 ```
 
 ## Available Skills
@@ -126,6 +142,72 @@ entity-crud → data-import → enrichment
    > Recommend an algorithm for credit card offers
    > Score customer 12345 on the bank_recommender deployment
    ```
+
+## Example Workflows
+
+### Example 1: Generate a project that recommends offers, nudges a user, and applies personalized messages
+
+Ask your agent:
+
+```
+> Generate a project from the recommender template that recommends offers,
+> nudges the customer with a prompt, and personalizes the message
+```
+
+The agent follows the generate protocol — `check_generate_intent` → `analyze_generate` → review → `execute_generate`:
+
+```mermaid
+flowchart LR
+    A["1. check_generate_intent<br/>kind: project"] --> B["2. analyze_generate<br/>build plan"]
+    B --> C{"3. clarifying<br/>questions?"}
+    C -- yes --> D["Agent asks:<br/>database? collection?<br/>recommender per surface?"]
+    D --> B
+    C -- no --> E["4. execute_generate<br/>confirm=true"]
+    E --> F["Project created with<br/>deployments + options stores"]
+```
+
+What the agent produces — a project with three deployments working together:
+
+| Deployment | Template | Algorithm | What it does |
+|------------|----------|-----------|--------------|
+| `offer_recommender` | `recommender` | Ecosystem Rewards | Chooses the next product for the customer and learns from accept/reject |
+| `nudge_prompt` | `nudging` | Epsilon-Greedy | Chooses a small prompt (e.g. "Check your balance") and learns which one the customer acts on |
+| `personalized_message` | `messaging` + `personality_send_time` | Ecosystem Rewards | Chooses which copy to send and which personality × weekday/slot each person type responds to |
+
+Each deployment gets its own customer lookup, offers, and options store in MongoDB (e.g. `myproject.offer_recommender_customers`, `myproject.offer_recommender_options`), and the agent closes the loop with `send_feedback` as customers accept or reject.
+
+### Example 2: Campaign that reads a customer database and sends messages based on the recommender
+
+Ask your agent:
+
+```
+> Build a campaign that reads from the customers database and my_collection,
+> scores each customer on my_recommender, and sends the winning message
+> by email
+```
+
+The agent walks the campaign generation path:
+
+```mermaid
+flowchart LR
+    A["1. check_generate_intent<br/>kind: campaign"] --> B["2. analyze_generate<br/>audience + fields"]
+    B --> C{"3. confirm<br/>database &<br/>collection"}
+    C -- "customers / my_collection" --> D["4. Bind recommenders<br/>ingress: my_recommender"]
+    D --> E["5. compose message<br/>template + variables"]
+    E --> F["6. select channel<br/>email"]
+    F --> G["7. execute_generate<br/>confirm=true"]
+    G --> H["Campaign in review →<br/>Gate 1 technical →<br/>Gate 2 business →<br/>launch"]
+```
+
+What the campaign does, per customer in the audience:
+
+1. **Extract** — reads the customer from `customers.my_collection` (with opt-out exclusions applied)
+2. **Score** — calls `my_recommender` to rank offers for that customer in real time
+3. **Compose** — renders the message template with the customer's name, the winning offer, and the recommend reason
+4. **Dispatch** — sends by email through the governed channel
+5. **Learn** — writes the response back so the next score improves
+
+The campaign then goes through the two-level approval path (Gate 1 technical readiness → Gate 2 business sign-off, proposer ≠ reviewer) before anything reaches a customer. After launch, the agent monitors it with `campaign_results` and proposes changes with `campaign_propose_update` — never sends anything itself.
 
 ## CLI Tool
 
