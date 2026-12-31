@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9 5 L 0 9.2 Z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="560" fill="#ffffff"/>
+
+  <!-- Tier 1: this repo -->
+  <rect x="210" y="32" width="500" height="96" rx="14" fill="#0c0d0e"/>
+  <text x="460" y="60" text-anchor="middle" font-size="10" letter-spacing="2" fill="#00aeef" font-weight="600">ECOSYSTEM.AI · AGENT SKILLS</text>
+  <text x="460" y="88" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">ecosystem-skills (this repo)</text>
+  <text x="460" y="112" text-anchor="middle" font-size="12.5" fill="#9aa4b2">24 agent skills · 115 MCP tools · 194 REST endpoints</text>
+
+  <!-- Bus connector repo -> interfaces -->
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M 460 128 L 460 168"/>
+    <path d="M 170 168 L 750 168"/>
+    <path d="M 170 168 L 170 200" marker-end="url(#arr)"/>
+    <path d="M 460 168 L 460 200" marker-end="url(#arr)"/>
+    <path d="M 750 168 L 750 200" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Tier 2: interfaces -->
+  <rect x="40" y="206" width="260" height="104" rx="12" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="170" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0c0d0e">MCP /mcp</text>
+  <text x="170" y="270" text-anchor="middle" font-size="12" fill="#57606a">115 tools · 7 resources · 7 prompts</text>
+  <text x="170" y="290" text-anchor="middle" font-size="12" fill="#57606a">JSON-RPC 2.0 over SSE</text>
+
+  <rect x="330" y="206" width="260" height="104" rx="12" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="460" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0c0d0e">Public API /public/v1</text>
+  <text x="460" y="270" text-anchor="middle" font-size="12" fill="#57606a">194 paths</text>
+  <text x="460" y="290" text-anchor="middle" font-size="12" fill="#57606a">X-API-Key or Workbench JWT</text>
+
+  <rect x="620" y="206" width="260" height="104" rx="12" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="750" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0c0d0e">Workbench UI</text>
+  <text x="750" y="270" text-anchor="middle" font-size="12" fill="#57606a">me.ecosystem.ai</text>
+  <text x="750" y="290" text-anchor="middle" font-size="12" fill="#57606a">operator surface</text>
+
+  <!-- Connectors interfaces -> installation -->
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M 170 310 L 170 384" marker-end="url(#arr)"/>
+    <path d="M 460 310 L 460 384" marker-end="url(#arr)"/>
+    <path d="M 750 310 L 750 384" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Tier 3: installation -->
+  <rect x="40" y="390" width="840" height="142" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="64" y="420" font-size="10" letter-spacing="1.5" fill="#8b949e" font-weight="600">YOUR ECOSYSTEM.AI INSTALLATION</text>
+
+  <rect x="54" y="436" width="232" height="72" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="170" y="468" text-anchor="middle" font-size="14" font-weight="700" fill="#0c0d0e">MongoDB</text>
+  <text x="170" y="490" text-anchor="middle" font-size="11.5" fill="#57606a">ecosystem_meta · master</text>
+
+  <rect x="344" y="436" width="232" height="72" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="460" y="468" text-anchor="middle" font-size="14" font-weight="700" fill="#0c0d0e">Pulse Responder</text>
+  <text x="460" y="490" text-anchor="middle" font-size="11.5" fill="#57606a">sub-50ms inference</text>
+
+  <rect x="634" y="436" width="232" height="72" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="750" y="468" text-anchor="middle" font-size="14" font-weight="700" fill="#0c0d0e">Domain Catalog</text>
+  <text x="750" y="490" text-anchor="middle" font-size="11.5" fill="#57606a">ontologies · industries</text>
+
+  <text x="880" y="550" text-anchor="end" font-size="10" fill="#8b949e">ecosystem.ai</text>
+</svg>

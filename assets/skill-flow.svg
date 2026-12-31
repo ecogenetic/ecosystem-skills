@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="384" viewBox="0 0 920 384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9 5 L 0 9.2 Z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9 5 L 0 9.2 Z" fill="#00aeef"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="384" fill="#ffffff"/>
+
+  <!-- Row labels -->
+  <g font-size="9.5" font-weight="600" letter-spacing="1.5" fill="#8b949e">
+    <text x="30" y="64">DATA</text>
+    <text x="30" y="152">PREDICTION</text>
+    <text x="30" y="240">CAMPAIGNS</text>
+    <text x="30" y="328">ONTOLOGY</text>
+  </g>
+
+  <!-- Row 1: data chain -->
+  <rect x="140" y="36" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="220" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">entity-crud</text>
+  <rect x="340" y="36" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="420" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">data-import</text>
+  <rect x="540" y="36" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="620" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">enrichment</text>
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M 300 60 L 334 60" marker-end="url(#arr)"/>
+    <path d="M 500 60 L 534 60" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Row 2: prediction chain -->
+  <rect x="140" y="124" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="220" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">algorithm-recommend</text>
+  <rect x="340" y="124" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="420" y="145" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">score-customer</text>
+  <text x="420" y="163" text-anchor="middle" font-size="11.5" fill="#57606a">batch-scoring</text>
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M 300 148 L 334 148" marker-end="url(#arr)"/>
+  </g>
+  <!-- enrichment feeds scoring -->
+  <path d="M 620 86 L 424 118" stroke="#00aeef" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrb)"/>
+
+  <!-- Row 3: campaign chain -->
+  <rect x="140" y="212" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="220" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">campaign-generate</text>
+  <rect x="340" y="212" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="420" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">campaign-manage</text>
+  <rect x="540" y="212" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="620" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">campaign-propose</text>
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M 300 236 L 334 236" marker-end="url(#arr)"/>
+    <path d="M 500 236 L 534 236" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Row 4: ontology chain -->
+  <rect x="140" y="300" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="220" y="329" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">ontology-manage</text>
+  <rect x="340" y="300" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="420" y="329" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">ontology-mappings</text>
+  <rect x="540" y="300" width="160" height="48" rx="10" fill="#ffffff" stroke="#00aeef" stroke-width="1.5"/>
+  <text x="620" y="329" text-anchor="middle" font-size="13" font-weight="600" fill="#0c0d0e">ontology-query</text>
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M 300 324 L 334 324" marker-end="url(#arr)"/>
+    <path d="M 500 324 L 534 324" marker-end="url(#arr)"/>
+  </g>
+</svg>

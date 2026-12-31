@@ -14,57 +14,11 @@ Every skill connects to your ecosystem.ai Workbench instance. You provide your s
 
 ## How Skills Work Together
 
-```mermaid
-flowchart TB
-    subgraph skills["🧩 ecosystem-skills (this repo)"]
-        S["24 agent skills · 115 MCP tools · 194 REST paths"]
-    end
-
-    subgraph interfaces["Interfaces — one credential, one session"]
-        MCP["MCP /mcp<br/>115 tools · 7 resources · 7 prompts"]
-        API["Public API /public/v1<br/>194 paths"]
-        WB["Workbench UI<br/>me.ecosystem.ai · operator surface"]
-    end
-
-    subgraph backend["Your ecosystem.ai installation"]
-        DB[("MongoDB<br/>ecosystem_meta · master")]
-        RT["Pulse Responder<br/>sub-50ms inference"]
-        DC["Domain Catalog<br/>ontologies · industries"]
-    end
-
-    S --> MCP
-    S --> API
-    S --> WB
-    MCP --> DB
-    MCP --> RT
-    API --> DB
-    API --> RT
-    WB --> DB
-    RT --> DC
-
-    style skills fill:#0c0d0e,stroke:#00aeef,color:#fff
-    style MCP fill:#00aeef,stroke:#00aeef,color:#fff
-    style API fill:#00aeef,stroke:#00aeef,color:#fff
-    style WB fill:#00aeef,stroke:#00aeef,color:#fff
-    style DB fill:#1a1d24,stroke:#00aeef,color:#fff
-    style RT fill:#1a1d24,stroke:#00aeef,color:#fff
-    style DC fill:#1a1d24,stroke:#00aeef,color:#fff
-```
+![ecosystem-skills architecture — skills connect through MCP, the Public API, and the Workbench UI to your ecosystem.ai installation](assets/architecture.svg)
 
 Skills hand work to each other:
 
-```mermaid
-flowchart LR
-    AR[algorithm-recommend] --> SC[score-customer]
-    AR --> BS[batch-scoring]
-    CG[campaign-generate] --> CM[campaign-manage]
-    CM --> CP[campaign-propose]
-    OM[ontology-manage] --> OMP[ontology-mappings]
-    OMP --> OQ[ontology-query]
-    EC[entity-crud] --> DI[data-import]
-    DI --> EN[enrichment]
-    EN --> SC
-```
+![Skill hand-offs — data, prediction, campaign, and ontology chains](assets/skill-flow.svg)
 
 ## Available Skills
 

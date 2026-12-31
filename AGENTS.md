@@ -13,6 +13,9 @@ ecosystem-skills/
   AGENTS.md                # this file — canonical structural contract
   CONTRIBUTING.md          # human contribution guide
   CLAUDE.md                # pointer to AGENTS.md
+  assets/
+    architecture.svg       # README architecture diagram
+    skill-flow.svg         # README skill hand-off diagram
   skills/
     _template/             # starter template for new skills
       SKILL.md
