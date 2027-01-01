@@ -29,10 +29,11 @@ Verify the connection with `GET /public/v1/health`.
     "name": "campaign_propose_update",
     "arguments": {
       "campaign_id": "campaign_id",
-      "parameters": {
+      "params": {
         "channel": "email",
         "audience": "active_customers"
-      }
+      },
+      "summary": "Switch channel to email for active customers"
     }
   }
 }
@@ -57,7 +58,7 @@ This creates a draft parameter update for human confirmation. Note: `confirm=tru
 }
 ```
 
-This creates a gated launch proposal for human confirmation in Campaign Workspace.
+This creates a gated launch proposal for human confirmation in Campaign Workspace. `sample_run` defaults to true (a sample run); set it to false only for a production launch the user asked for.
 
 ## Propose Stop
 
@@ -71,7 +72,7 @@ This creates a gated launch proposal for human confirmation in Campaign Workspac
     "name": "campaign_propose_stop",
     "arguments": {
       "campaign_id": "campaign_id",
-      "run_id": "run_id"
+      "reason": "Pause while the audience is corrected"
     }
   }
 }
@@ -90,6 +91,13 @@ This creates a gated stop proposal for human confirmation in Campaign Workspace.
 - `campaign-manage` — for managing existing campaigns
 - `campaign-generate` — for generating new campaigns
 - `campaign-channels` — for managing delivery channels
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Proposals are drafts for a human.** Tell the user a proposal is waiting in Campaign Workspace. Never confirm, approve or launch it yourself.
 
 ## Troubleshooting
 
