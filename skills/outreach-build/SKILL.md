@@ -62,16 +62,20 @@ This reads one email campaign's audience, copy, recommenders, approval, and runs
   "params": {
     "name": "build_outreach_campaign",
     "arguments": {
-      "template": "recommender",
-      "audience": "active_customers",
-      "copy": "Check out our new credit card offers",
+      "template_id": "wednesday_webinar_invite",
+      "name": "Wednesday webinar invite",
+      "params": {
+        "contact_list_id": "contact_list_id",
+        "webinar_topic": "Offer recommender demo"
+      },
+      "test_target_email": "test@example.com",
       "confirm": true
     }
   }
 }
 ```
 
-This creates an email outreach campaign from a template, personality send-time, or custom prompt.
+This creates an email outreach campaign from a template, personality send-time, or custom prompt. Use `template_id` or `archetype` from `list_outreach_templates` (for example `wednesday_webinar_invite`, `recorded_mini_pitch`, `sales_three_email_sequence`, `outreach_message_choice`, `personality_send_time`, `simple_email`, `custom`), or `prompt` for a custom build. Audience and copy are set through `params` (the template's exposed params) or later with `configure_outreach_campaign`. `test_target_email` receives sample runs instead of the live audience. The REST body of `POST /public/v1/campaigns/from-template` is not fully described in the OpenAPI spec; the fields above follow the MCP tool and still need a live write test.
 
 ### Via REST
 
@@ -80,9 +84,11 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "template": "recommender",
-    "audience": "active_customers",
-    "copy": "Check out our new credit card offers"
+    "template_id": "wednesday_webinar_invite",
+    "name": "Wednesday webinar invite",
+    "params": {
+      "contact_list_id": "contact_list_id"
+    }
   }' \
   $BASE/public/v1/campaigns/from-template
 ```
@@ -99,10 +105,10 @@ curl -X POST \
     "name": "configure_outreach_campaign",
     "arguments": {
       "campaign_id": "campaign_id",
-      "audience": "segmented_audience",
-      "copy": "Updated copy",
-      "recommenders": ["bank_recommender"],
-      "pacing": "gradual",
+      "audience": { "contact_list_id": "segmented_list_id" },
+      "template": { "email_copy": "Updated copy" },
+      "recommend": { "message_deployment_id": "bank_recommender" },
+      "delivery": {},
       "confirm": true
     }
   }
@@ -123,16 +129,15 @@ This changes audience, copy, recommenders, pacing, waits, or test settings. Re-a
     "name": "run_outreach_campaign",
     "arguments": {
       "campaign_id": "campaign_id",
-      "mode": "sample",
+      "sample_run": true,
+      "sample_limit": 1,
       "confirm": true
     }
   }
 }
 ```
 
-Modes:
-- `sample` — run a sample
-- `production` — run production
+There is no `mode` argument. `sample_run: true` (the default) sends a sample to `test_target_email`; `sample_run: false` starts a production run to the live audience. Start with a sample run, show the result, and set `sample_run: false` only after the user explicitly approves the production send.
 
 This approves, compiles, and triggers a sample or production email campaign run.
 
@@ -171,6 +176,13 @@ This reads run progress, messaging rates, and pending outreach continuations.
 - `campaign-manage` — for governed campaign management
 - `campaign-generate` — for campaign generation
 - `campaign-channels` — for managing delivery channels
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Never send to a live audience without human approval.** Production runs (`sample_run: false`) need the user's explicit yes after a sample run has been reviewed.
 
 ## Troubleshooting
 

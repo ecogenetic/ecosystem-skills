@@ -88,12 +88,12 @@ This inspects Gate 1 technical approval, Gate 2 business approval, SoD, and read
   "method": "tools/call",
   "params": {
     "name": "campaign_approvals_status",
-    "arguments": { "campaign_id": "campaign_id" }
+    "arguments": {}
   }
 }
 ```
 
-This lists Gate 1, Gate 2, and pending draft approval status.
+`campaign_approvals_status` takes no arguments. It lists Gate 1, Gate 2, and pending draft approval status across the campaigns in scope. For one campaign's gates, use `campaign_readiness` with `campaign_id`.
 
 ## View Campaign Results
 
@@ -105,12 +105,12 @@ This lists Gate 1, Gate 2, and pending draft approval status.
   "method": "tools/call",
   "params": {
     "name": "campaign_results",
-    "arguments": { "campaign_id": "campaign_id" }
+    "arguments": {}
   }
 }
 ```
 
-This reads native campaign results, messaging rates, and KPI summaries.
+`campaign_results` takes no arguments and reads native campaign results, messaging rates, and KPI summaries across scoped campaigns. For one run, use `GET /public/v1/campaigns/runs/{run_id}/measurement`.
 
 ## List Campaign Calendar Runs
 
@@ -141,6 +141,8 @@ This returns a plain-language explanation of a campaign.
 
 ## Trigger Campaign
 
+Triggering starts a real campaign run. Do not call it directly when the governed path is available: use `campaign-propose` (`campaign_propose_launch`) so a human confirms the launch in Campaign Workspace. Call trigger only when the user explicitly asks and confirms.
+
 ```bash
 curl -X POST \
   -H "X-API-Key: $KEY" \
@@ -149,24 +151,26 @@ curl -X POST \
 
 ## Stop Campaign Run
 
+Prefer `campaign_propose_stop` (see campaign-propose) so a human confirms the stop. Stop directly only when the user explicitly asks and confirms.
+
 ```bash
 curl -X POST \
   -H "X-API-Key: $KEY" \
-  $BASE/public/v1/campaigns/{campaign_id}/runs/{run_id}/stop
+  $BASE/public/v1/campaigns/runs/{run_id}/stop
 ```
 
 ## Get Run Progress
 
 ```bash
 curl -H "X-API-Key: $KEY" \
-  $BASE/public/v1/campaigns/{campaign_id}/runs/{run_id}/progress
+  $BASE/public/v1/campaigns/runs/{run_id}/progress
 ```
 
 ## Get Run Measurement
 
 ```bash
 curl -H "X-API-Key: $KEY" \
-  $BASE/public/v1/campaigns/{campaign_id}/runs/{run_id}/measurement
+  $BASE/public/v1/campaigns/runs/{run_id}/measurement
 ```
 
 ## REST Endpoints Used
@@ -175,10 +179,10 @@ curl -H "X-API-Key: $KEY" \
 - `GET /public/v1/campaigns/{id}` — get campaign
 - `PUT /public/v1/campaigns/{id}` — update campaign
 - `GET /public/v1/campaigns/{id}/runs` — list runs
-- `GET /public/v1/campaigns/{id}/runs/{run_id}` — get run
-- `GET /public/v1/campaigns/{id}/runs/{run_id}/progress` — run progress
-- `GET /public/v1/campaigns/{id}/runs/{run_id}/measurement` — run measurement
-- `POST /public/v1/campaigns/{id}/runs/{run_id}/stop` — stop run
+- `GET /public/v1/campaigns/runs/{run_id}` — get run
+- `GET /public/v1/campaigns/runs/{run_id}/progress` — run progress
+- `GET /public/v1/campaigns/runs/{run_id}/measurement` — run measurement
+- `POST /public/v1/campaigns/runs/{run_id}/stop` — stop run
 - `POST /public/v1/campaigns/{id}/explain` — explain campaign
 - `POST /public/v1/campaigns/{id}/trigger` — trigger campaign
 - `POST /public/v1/campaigns/{id}/approve` — approve campaign
@@ -198,6 +202,13 @@ curl -H "X-API-Key: $KEY" \
 - `campaign-generate` — for generating new campaigns
 - `campaign-propose` — for proposing campaign updates
 - `campaign-channels` — for managing delivery channels
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Approvals belong to people.** Never approve a campaign (`POST .../approve`) or launch, trigger or stop one without the user's explicit yes. Prefer proposals through campaign-propose.
 
 ## Troubleshooting
 

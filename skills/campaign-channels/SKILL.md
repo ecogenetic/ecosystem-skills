@@ -77,14 +77,14 @@ curl -H "X-API-Key: $KEY" \
     "name": "set_campaign_channel_selection",
     "arguments": {
       "campaign_id": "campaign_id",
-      "option_ids": ["email", "whatsapp"],
+      "option_ids": ["dispatch_sms", "dispatch_push"],
       "confirm": true
     }
   }
 }
 ```
 
-This sets Campaign Management channel selection for a campaign. Option IDs must match published cm_channel_options ids.
+This sets Campaign Management channel selection for a campaign. Option IDs must match the `id` values in the campaign's published `cm_channel_options` from `get_campaign_channels` (for example `dispatch_sms`), not the channel catalog ids such as `email` or `whatsapp`.
 
 ### Via REST
 
@@ -92,7 +92,7 @@ This sets Campaign Management channel selection for a campaign. Option IDs must 
 curl -X PUT \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"option_ids": ["email", "whatsapp"]}' \
+  -d '{"option_ids": ["dispatch_sms", "dispatch_push"]}' \
   $BASE/public/v1/campaigns/{campaign_id}/channel-selection
 ```
 
@@ -131,6 +131,12 @@ This lists Python custom channel modules (for campaign python channel). Modules 
 - `campaign-generate` — for campaign generation
 - `campaign-manage` — for campaign management
 - `outreach-build` — for outreach campaign building
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 
