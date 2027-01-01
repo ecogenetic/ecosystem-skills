@@ -61,12 +61,15 @@ This explains a Network Selector Config by name or a type id.
   "method": "tools/call",
   "params": {
     "name": "plan_network_selector",
-    "arguments": { "name": "my_selector" }
+    "arguments": {
+      "prompt": "Route online recommender traffic between loss aversion and risk aversion by gender",
+      "config_name": "my_selector"
+    }
   }
 }
 ```
 
-This returns a read-only prompt plan for a Network Selector Config. Explicit type_override wins.
+This returns a read-only prompt plan for a Network Selector Config. `prompt` is required; `config_name`, `project_id` and `type_override` are optional. Explicit `type_override` wins.
 
 ## Validate Network Selector
 
@@ -96,15 +99,16 @@ This validates a named config or a config payload. Read-only.
   "params": {
     "name": "save_network_selector",
     "arguments": {
-      "name": "my_selector",
-      "config": {},
+      "config": {
+        "name": "my_selector"
+      },
       "confirm": true
     }
   }
 }
 ```
 
-This creates or updates a named Network Selector Config.
+This creates or updates a named Network Selector Config. The name goes inside `config`; there is no top-level `name` argument. Optional `project_id` assigns it to a project.
 
 ## Fix Network Selector
 
@@ -117,15 +121,15 @@ This creates or updates a named Network Selector Config.
   "params": {
     "name": "fix_network_selector",
     "arguments": {
-      "name": "my_selector",
-      "fix": "diagnostics_fix",
+      "project_id": "project_id",
+      "action": "diagnostics_fix",
       "confirm": true
     }
   }
 }
 ```
 
-This applies a Network Selector diagnostics fix.
+This applies a Network Selector diagnostics fix. It takes `project_id` and `action`, not `name` and `fix`. Read the diagnostics from `explain_network_selector` or `validate_network_selector` to find the action name.
 
 ## Assign Network Selector
 
@@ -228,7 +232,7 @@ This deletes a config when unassigned.
 }
 ```
 
-This live-tests an already-deployed selector. Writes contact logs.
+This live-tests an already-deployed selector and writes contact logs. Optional `customer` (default `network-selector-test`) and `send_response` (default false; true also sends a response). Run it only after the user agrees to a live test.
 
 ## Create Networks Job
 
@@ -333,6 +337,14 @@ curl -X POST \
 - `algorithm-recommend` — for algorithm selection
 - `runtime-testing` — for runtime testing
 - `campaign-manage` — for campaign management
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Assigning a selector changes how a project's traffic is routed.** Confirm the project and selector with the user before assign, unassign, fix or remove.
+- **Network jobs** (`POST /public/v1/networks/jobs`) are long background jobs; confirm before starting or cancelling one.
 
 ## Troubleshooting
 
