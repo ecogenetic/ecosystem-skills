@@ -26,29 +26,53 @@ curl -H "X-API-Key: $KEY" \
 
 ## Create or Upsert a Config
 
+Required: `name`, `interaction_name`, `input` (database, collection and field names) and `output` (database, personality and duration collections). Optional: `description`, `visit_timeout` (default 30), `success_words`, `thresholds`, `weights`, `timestamp_field`, `event_field`, `sequence_field`, `config_id`. There is no `collection` or `parameters` field.
+
 ```bash
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "my_interaction_personality",
-    "collection": "customer_interactions",
-    "parameters": {}
+    "interaction_name": "app_visits",
+    "input": {
+      "database": "banking",
+      "collection": "customer_interactions",
+      "customer_field": "user_id",
+      "timestamp_field": "time_stamp",
+      "event_field": "sub_event"
+    },
+    "output": {
+      "database": "banking",
+      "personality_collection": "interaction_personality",
+      "duration_collection": "interaction_duration"
+    },
+    "visit_timeout": 30
   }' \
   $BASE/public/v1/interaction-personality/configs
 ```
 
 ## Update a Config
 
+The update body needs the same required fields as create: `name`, `interaction_name`, `input` and `output`. Read the config first and send the full document with your changes.
+
 ```bash
 curl -X PUT \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"parameters": {}}' \
+  -d '{
+    "name": "my_interaction_personality",
+    "interaction_name": "app_visits",
+    "input": {"database": "banking", "collection": "customer_interactions"},
+    "output": {"database": "banking", "personality_collection": "interaction_personality", "duration_collection": "interaction_duration"},
+    "visit_timeout": 20
+  }' \
   $BASE/public/v1/interaction-personality/configs/{config_id}
 ```
 
 ## Delete a Config
+
+Get the config first, show its name to the user, and delete only after an explicit yes.
 
 ```bash
 curl -X DELETE \
@@ -75,8 +99,10 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
+    "input": {"database": "banking", "collection": "customer_interactions"},
+    "interaction_name": "app_visits",
     "events": [
-      {"customer_id": "12345", "event_type": "click", "timestamp": "2026-01-01T00:00:00Z"}
+      {"user_id": "12345", "sub_event": "click", "time_stamp": "2026-01-01T00:00:00Z"}
     ]
   }' \
   $BASE/public/v1/interaction-personality/events
@@ -87,8 +113,12 @@ curl -X POST \
 ```bash
 curl -X POST \
   -H "X-API-Key: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"user_id": "12345"}' \
   $BASE/public/v1/interaction-personality/events/flush
 ```
+
+Flush requires `user_id` in the body.
 
 This flushes queued Interaction Personality events.
 
@@ -108,6 +138,12 @@ This flushes queued Interaction Personality events.
 - `spend-personality` — for Spend Personality analysis
 - `money-personality` — for Money Personality analysis
 - `enrichment` — for enriching customer data
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 
