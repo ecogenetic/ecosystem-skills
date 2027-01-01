@@ -26,14 +26,28 @@ curl -H "X-API-Key: $KEY" \
 
 ## Create or Upsert a Config
 
+Required: `name`. Optional: `description`, `project_id`, `source` (database, collection, predictor, dates), `features`, `keys`, `training`, `embedding_export`, `offer_matrix_id`, `config_id`. There is no `predictor_collection` or `parameters` field.
+
 ```bash
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "my_lora",
-    "predictor_collection": "customer_interactions",
-    "parameters": {}
+    "source": {
+      "database": "logging",
+      "collection": "runtime_flatten",
+      "predictor": "customer_id"
+    },
+    "features": {
+      "user_features": [],
+      "item_features": [],
+      "target_column": "accepted"
+    },
+    "keys": {
+      "customer_key_field": "customer_id",
+      "offer_key_field": "offer"
+    }
   }' \
   $BASE/public/v1/lora/configs
 ```
@@ -47,11 +61,16 @@ curl -H "X-API-Key: $KEY" \
 
 ## Update a Config
 
+The update body requires `name`. Read the config first and send it back with your changes.
+
 ```bash
 curl -X PUT \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"parameters": {}}' \
+  -d '{
+    "name": "my_lora",
+    "training": {"epochs": 25}
+  }' \
   $BASE/public/v1/lora/configs/{config_id}
 ```
 
@@ -87,12 +106,15 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "config_id": "config_id"
+    "config": {
+      "name": "my_lora",
+      "source": {"predictor": "customer_id"}
+    }
   }' \
   $BASE/public/v1/lora/generate-python
 ```
 
-This generates a Python script and API explanation.
+This generates a Python script and API explanation. The body takes the config document as `config`, not a `config_id`. The notebook endpoint also takes `config`.
 
 ## Generate Notebook
 
@@ -101,7 +123,11 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "config_id": "config_id"
+    "config": {
+      "name": "my_lora",
+      "source": {"predictor": "customer_id"}
+    },
+    "notebook_name": "lora_train.ipynb"
   }' \
   $BASE/public/v1/lora/generate-notebook
 ```
@@ -115,7 +141,10 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "config_id": "config_id"
+    "config_id": "config_id",
+    "predictor": "customer_id",
+    "from_date": "2026-01-01",
+    "to_date": "2026-12-31"
   }' \
   $BASE/public/v1/lora/train
 ```
@@ -128,12 +157,13 @@ curl -X POST \
   -H "Content-Type: application/json" \
   -d '{
     "config_id": "config_id",
+    "run_id": "run_id",
     "customer_id": "12345"
   }' \
   $BASE/public/v1/lora/concept-test
 ```
 
-This ranks offers for one customer (sync).
+This ranks offers for one customer (sync). `run_id` is required; get it from `GET /public/v1/lora/runs`.
 
 ## Export Embeddings
 
@@ -143,7 +173,9 @@ curl -X POST \
   -H "Content-Type: application/json" \
   -d '{
     "config_id": "config_id",
-    "collection": "embeddings"
+    "run_id": "run_id",
+    "user_collection": "lora_user_embeddings",
+    "item_collection": "lora_item_embeddings"
   }' \
   $BASE/public/v1/lora/export-embeddings
 ```
@@ -158,8 +190,9 @@ curl -X POST \
   -H "Content-Type: application/json" \
   -d '{
     "config_id": "config_id",
+    "run_id": "run_id",
     "top_k": 10,
-    "collection": "scored_offers"
+    "scores_collection": "lora_scores"
   }' \
   $BASE/public/v1/lora/batch-score
 ```
@@ -187,6 +220,13 @@ This batch scores top-K offers to a Mongo collection.
 - `two-tower` — for Two-Tower recommender
 - `algorithm-recommend` — for algorithm selection
 - `score-customer` — for scoring customers
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Training, export and batch scoring are long jobs that write collections.** Confirm the config, run and target collections with the user before starting them.
 
 ## Troubleshooting
 

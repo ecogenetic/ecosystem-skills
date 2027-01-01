@@ -80,14 +80,14 @@ This builds a condition inventory and synthetic cases (read-only).
     "name": "plan_runtime_testing",
     "arguments": {
       "suite_id": "suite_id",
-      "plan": {},
+      "notes": "Plan from analyze_runtime_testing",
       "confirm": true
     }
   }
 }
 ```
 
-This creates or accepts a Runtime Testing plan.
+This creates or accepts a Runtime Testing plan. There is no `plan` argument. Pass `suite_id` for an existing suite, or `project_id` and `name` to create a suite with its plan. Optional `notes`.
 
 ## Start Runtime Testing Run
 
@@ -175,14 +175,15 @@ This cancels an in-flight Runtime Testing run.
     "name": "close_runtime_testing_run",
     "arguments": {
       "run_id": "run_id",
-      "status": "completed",
+      "closure": "accepted",
+      "rationale": "All checks passed",
       "confirm": true
     }
   }
 }
 ```
 
-This closes a completed run with a review status.
+This closes a completed run with a review status. The argument is `closure` (default `accepted`), with an optional `rationale`; there is no `status` argument.
 
 ## Compare Runtime Testing Runs
 
@@ -195,8 +196,8 @@ This closes a completed run with a review status.
   "params": {
     "name": "compare_runtime_testing_runs",
     "arguments": {
-      "run_id_1": "run_id_1",
-      "run_id_2": "run_id_2"
+      "baseline_run_id": "baseline_run_id",
+      "candidate_run_id": "candidate_run_id"
     }
   }
 }
@@ -215,16 +216,17 @@ This compares two Runtime Testing runs when compatibility hashes match.
   "params": {
     "name": "get_runtime_testing_artifact",
     "arguments": {
-      "run_id": "run_id",
-      "artifact_type": "notebook"
+      "artifact_id": "artifact_id"
     }
   }
 }
 ```
 
-This returns Runtime Testing notebook or report artifact metadata.
+This returns Runtime Testing notebook or report artifact metadata. It takes `artifact_id`, not a run id; artifact ids are listed on the run returned by `get_runtime_testing_run`.
 
 ## Delete Runtime Testing Suite
+
+Load the suite with `get_runtime_testing_suite`, show its name and runs to the user, and delete only after an explicit yes.
 
 ```javascript
 // MCP call (requires confirm=true)
@@ -262,6 +264,13 @@ This returns Runtime Testing notebook or report artifact metadata.
 - `network-selector` — for network selector testing
 - `algorithm-recommend` — for algorithm selection
 - `campaign-manage` — for campaign management
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Runs execute against a runtime.** Start a run only after the user agrees, and keep `include_live_execution` in mind: it defaults to true.
 
 ## Troubleshooting
 
