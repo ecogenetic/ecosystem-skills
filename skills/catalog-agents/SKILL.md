@@ -48,12 +48,12 @@ Call the MCP tool `select_catalog_agent` to limit the session to one agent:
   "method": "tools/call",
   "params": {
     "name": "select_catalog_agent",
-    "arguments": { "agent_id": "campaign-agent" }
+    "arguments": { "agent_id": "campaign-outreach" }
   }
 }
 ```
 
-After selecting an agent, only that agent's tools are available in the session.
+After selecting an agent, only that agent's tools are available in the session. Use an agent id from `list_catalog_agents`, and only one whose tools list is not empty (`callable: true`). Selecting requires the `Mcp-Session-Id` header.
 
 ## Clear the Selected Agent
 
@@ -130,6 +130,12 @@ The `use_an_agent` prompt walks through the steps:
 - `workbench-explore` — for exploring the platform
 - `campaign-manage` — for campaign operations
 - `ontology-manage` — for ontology operations
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 
