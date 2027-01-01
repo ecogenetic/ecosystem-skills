@@ -6,7 +6,7 @@ argument-hint: "[ontology id] [target: mongo|trino]"
 
 # Ontology Mappings
 
-Map ontology classes to Mongo or Trino fields. Suggest matches. Validate mappings. This skill handles the full mapping lifecycle.
+Map ontology classes to Mongo or Trino fields. Suggest matches. Validate mappings. A mapping document holds `target` (`type`, `database`, `collection`), `class_mappings` and `field_mappings`. The MCP create and update tools take that document as `body`. The exact REST body shape is not described in the OpenAPI spec; the REST examples mirror the stored document and need a live write test. This skill handles the full mapping lifecycle.
 
 ## Connect
 
@@ -51,9 +51,11 @@ curl -H "X-API-Key: $KEY" \
     "name": "suggest_ontology_mappings",
     "arguments": {
       "ontology_id": "ontology_id",
-      "target": "mongo",
-      "database": "my_database",
-      "collection": "my_collection",
+      "target": {
+        "type": "mongodb",
+        "database": "my_database",
+        "collection": "my_collection"
+      },
       "confirm": true
     }
   }
@@ -66,7 +68,7 @@ curl -H "X-API-Key: $KEY" \
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"target": "mongo", "database": "my_database", "collection": "my_collection"}' \
+  -d '{"target": {"type": "mongodb", "database": "my_database", "collection": "my_collection"}}' \
   $BASE/public/v1/ontology/ontology_id/mappings/suggest
 ```
 
@@ -83,8 +85,8 @@ curl -X POST \
     "arguments": {
       "ontology_id": "ontology_id",
       "targets": [
-        {"target": "mongo", "database": "db1", "collection": "col1"},
-        {"target": "mongo", "database": "db2", "collection": "col2"}
+        {"type": "mongodb", "database": "db1", "collection": "col1"},
+        {"type": "mongodb", "database": "db2", "collection": "col2"}
       ],
       "confirm": true
     }
@@ -114,11 +116,13 @@ curl -X POST \
     "name": "create_ontology_mapping",
     "arguments": {
       "ontology_id": "ontology_id",
-      "class": "Customer",
-      "field": "customer_id",
-      "target": "mongo",
-      "database": "my_database",
-      "collection": "my_collection",
+      "body": {
+        "name": "Customer mapping",
+        "target": {"type": "mongodb", "database": "my_database", "collection": "my_collection"},
+        "field_mappings": [
+          {"ontology_local_name": "customerId", "field": "customer_id", "status": "mapped"}
+        ]
+      },
       "confirm": true
     }
   }
@@ -131,7 +135,7 @@ curl -X POST \
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"class": "Customer", "field": "customer_id", "target": "mongo"}' \
+  -d '{"name": "Customer mapping", "target": {"type": "mongodb", "database": "my_database", "collection": "my_collection"}, "field_mappings": [{"ontology_local_name": "customerId", "field": "customer_id", "status": "mapped"}]}' \
   $BASE/public/v1/ontology/ontology_id/mappings
 ```
 
@@ -148,7 +152,11 @@ curl -X POST \
     "arguments": {
       "ontology_id": "ontology_id",
       "mapping_id": "mapping_id",
-      "field": "updated_field",
+      "body": {
+        "field_mappings": [
+          {"ontology_local_name": "customerId", "field": "updated_field", "status": "mapped"}
+        ]
+      },
       "confirm": true
     }
   }
@@ -161,7 +169,7 @@ curl -X POST \
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"field": "updated_field"}' \
+  -d '{"field_mappings": [{"ontology_local_name": "customerId", "field": "updated_field", "status": "mapped"}]}' \
   $BASE/public/v1/ontology/ontology_id/mappings/mapping_id
 ```
 
@@ -232,6 +240,13 @@ curl -H "X-API-Key: $KEY" \
 - `ontology-manage` — for ontology CRUD
 - `ontology-query` — for natural-language data access
 - `data-import` — for importing data
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Suggest writes a draft mapping.** Review suggestions with the user before accepting them; queries only use Accepted mappings.
 
 ## Troubleshooting
 

@@ -69,10 +69,12 @@ curl -H "X-API-Key: $KEY" \
   "params": {
     "name": "create_ontology",
     "arguments": {
-      "name": "My Ontology",
-      "description": "My custom ontology",
-      "format": "turtle",
-      "content": "@prefix : <...> .",
+      "body": {
+        "name": "My Ontology",
+        "description": "My custom ontology",
+        "format": "turtle",
+        "content": "@prefix : <...> ."
+      },
       "confirm": true
     }
   }
@@ -133,7 +135,9 @@ curl -X POST \
     "name": "update_ontology",
     "arguments": {
       "ontology_id": "ontology_id",
-      "name": "Updated Name",
+      "body": {
+        "name": "Updated Name"
+      },
       "confirm": true
     }
   }
@@ -151,6 +155,8 @@ curl -X POST \
 ```
 
 ## Delete an Ontology
+
+Describe the ontology with `describe_ontology` first, show the user its name and mapping count, and delete only after an explicit yes that names it.
 
 ### Via MCP (requires confirm=true)
 
@@ -289,6 +295,13 @@ curl -X POST \
 - `ontology-mappings` — for mapping ontology to data fields
 - `ontology-query` — for natural-language data access
 - `data-import` — for importing data
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Publishing and evolution change what other tools rely on.** Publish a candidate version or start an evolution run only after the user agrees.
 
 ## Troubleshooting
 

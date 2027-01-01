@@ -87,7 +87,9 @@ curl -X POST \
   $BASE/public/v1/data-management/databases/my_database/collections/my_collection/import
 ```
 
-This imports the file into the collection. The file can be CSV or JSON.
+This imports the file into the collection. The file can be CSV or JSON. Optional form fields: `file_type` (default `json`; send `csv` for CSV files), `has_header` (default true), `duplicate_mode` (default `insert`) and `duplicate_keys`.
+
+Query takes `q` (the filter as a JSON string), `skip` and `limit` (limit capped at 1000), not `filter`. Insert takes `{"document": {...}}`. Update takes `document_id` and `document`. Delete takes `key` (default `_id`) and `value`.
 
 ## Query Documents
 
@@ -95,7 +97,7 @@ This imports the file into the collection. The file can be CSV or JSON.
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"filter": {"field": "value"}, "limit": 10}' \
+  -d '{"q": "{\"field\": \"value\"}", "skip": 0, "limit": 10}' \
   $BASE/public/v1/data-management/databases/my_database/collections/my_collection/documents/query
 ```
 
@@ -105,7 +107,7 @@ curl -X POST \
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"field": "value"}' \
+  -d '{"document": {"field": "value"}}' \
   $BASE/public/v1/data-management/databases/my_database/collections/my_collection/documents
 ```
 
@@ -115,17 +117,19 @@ curl -X POST \
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"_id": "document_id", "field": "new_value"}' \
+  -d '{"document_id": "document_id", "document": {"field": "new_value"}}' \
   $BASE/public/v1/data-management/databases/my_database/collections/my_collection/documents/update
 ```
 
 ## Delete a Document
 
+Deleting cannot be undone through this API. Show the document first (query by its `_id`) and get the user's explicit yes before deleting.
+
 ```bash
 curl -X DELETE \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"_id": "document_id"}' \
+  -d '{"key": "_id", "value": "document_id"}' \
   $BASE/public/v1/data-management/databases/my_database/collections/my_collection/documents
 ```
 
@@ -149,6 +153,13 @@ curl -X DELETE \
 - `entity-crud` — for CRUD on individual entities
 - `ontology-query` — for natural-language data access
 - `enrichment` — for enriching customer data
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Imports can overwrite.** Check `duplicate_mode` before importing into a collection that already has data.
 
 ## Troubleshooting
 

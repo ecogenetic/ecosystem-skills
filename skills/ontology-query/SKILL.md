@@ -114,13 +114,15 @@ curl -X POST \
   "params": {
     "name": "browse_semantics",
     "arguments": {
-      "ontology_id": "ontology_id"
+      "ontology_id": "ontology_id",
+      "query": "customer",
+      "kind": "all"
     }
   }
 }
 ```
 
-This performs active-access browse across Terms, Mappings, Relations, and Constraints (max 6).
+This performs active-access browse across Terms, Mappings, Relations, and Constraints (max 6). `query` is required; `kind` defaults to `all`.
 
 ## Resolve Semantics
 
@@ -183,6 +185,12 @@ This returns a compact ontology session manifest with counts and active constrai
 - `ontology-manage` — for ontology CRUD
 - `ontology-mappings` — for mapping ontology to data fields
 - `entity-crud` — for CRUD on entities
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 
