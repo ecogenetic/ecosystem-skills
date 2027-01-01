@@ -21,6 +21,8 @@ Verify the connection with `GET /public/v1/health`.
 
 ### 1. State Your Goal
 
+The tool asks for catalog size and offer-history coverage before naming an algorithm, so gather them first. `catalog_size` is the number of presentable offers (for example `"40"`). `offer_history_coverage` is the share of offers with presentations, from 0 to 1. `industry` is `generic`, `bank`, `telco`, `gambling` or another industry name.
+
 Call the MCP tool `recommend_algorithm` with a natural-language goal:
 
 ```javascript
@@ -37,7 +39,7 @@ Call the MCP tool `recommend_algorithm` with a natural-language goal:
       "primary_concern": "rich_features",
       "data_maturity": "mature",
       "has_cooccurrence": true,
-      "catalog_size": "presentable",
+      "catalog_size": "40",
       "offer_history_coverage": 0.8,
       "has_taxonomy": true,
       "has_offer_text": true
@@ -160,7 +162,7 @@ Call `explain_runtime` to understand:
 ## REST Endpoints Used
 
 - `GET /public/v1/health` — verify connection
-- `GET /public/v1/models` — list available models
+- `GET /v1/models` — list available models (OpenAI-compatible; also served at `/models`)
 
 ## MCP Resources
 
@@ -172,6 +174,12 @@ Call `explain_runtime` to understand:
 - `score-customer` — for scoring a customer on a deployment
 - `batch-scoring` — for scoring many customers
 - `runtime-testing` — for testing runtime behavior
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 

@@ -87,7 +87,7 @@ Use `search_product` to find specific Workbench surfaces:
 
 ### 4. Get Deep Links
 
-Use `resolve_deep_link` to get validated Workbench UI or developer-docs links:
+Use `resolve_deep_link` to get validated Workbench UI or developer-docs links. Pass `surface_id`, or `collection` with `entity_id` or `name`, and optionally `project_id`:
 
 ```javascript
 // MCP call
@@ -97,7 +97,7 @@ Use `resolve_deep_link` to get validated Workbench UI or developer-docs links:
   "method": "tools/call",
   "params": {
     "name": "resolve_deep_link",
-    "arguments": { "target": "campaigns" }
+    "arguments": { "surface_id": "campaigns" }
   }
 }
 ```
@@ -121,6 +121,12 @@ Read these MCP resources for context:
 - `api-discover` — for detailed API scope exploration
 - `algorithm-recommend` — for choosing behavioral AI approaches
 - `entity-crud` — for working with entity collections
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 

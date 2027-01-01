@@ -48,7 +48,7 @@ To see the details of one API group, pass the group name:
   "method": "tools/call",
   "params": {
     "name": "list_api_catalog",
-    "arguments": { "group": "public-campaigns" }
+    "arguments": { "group": "Campaigns" }
   }
 }
 ```
@@ -66,16 +66,21 @@ This returns the list of accessible API groups and their scopes.
 
 ## Common API Groups
 
-- `public-health` — health check
-- `public-auth` — authentication
-- `public-campaigns` — campaign management
-- `public-ontology` — ontology management
-- `public-entities` — entity CRUD
-- `public-data-management` — database and collection management
-- `public-two-tower` — Two-Tower recommender
-- `public-lora` — LoRA model training
-- `public-simulations` — simulation engine
-- `public-networks` — network jobs and graphs
+Group names are the display names returned by `list_api_catalog`:
+
+- `Auth & Health` — health check and login
+- `Campaigns` — campaign management
+- `Ontology` — ontology management
+- `Data Management` — database and collection management
+- `Contact Catalogs` — contact catalogs
+- `Jobs & Predictions` — jobs and scoring
+- `Two-Tower` — Two-Tower recommender
+- `LoRA Recommender` — LoRA model training
+- `Simulations` — simulation engine
+- `Networks (large processing)` — network jobs and graphs
+- `Spend Personality`, `Money Personality`, `Sentimental Equilibrium`, `Interaction Personality` — personality models
+- `Analytics` — analytics dashboards
+- `Account & Models` — accessible APIs and model list
 
 ## MCP Tools Used
 
@@ -91,6 +96,12 @@ This returns the list of accessible API groups and their scopes.
 - `workbench-explore` — for connecting and exploring the platform
 - `entity-crud` — for working with entity collections
 - `campaign-manage` — for campaign operations
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
 
 ## Troubleshooting
 
