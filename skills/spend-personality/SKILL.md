@@ -26,14 +26,20 @@ curl -H "X-API-Key: $KEY" \
 
 ## Create or Upsert a Config
 
+Required: `name` and `algorithm_name` (`spend_personality`, `money_personality` or `sentimental_equilibrium`). Optional: `source_mode`, `database`, `collection_in`, `collection_out`, `group_field`, `category_field`, `filter_pipeline`, `search_filter`, `personality_type`, `execution_mode`, `config_data`. There is no `collection` or `parameters` field.
+
 ```bash
 curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "my_spend_personality",
-    "collection": "customer_transactions",
-    "parameters": {}
+    "algorithm_name": "spend_personality",
+    "database": "banking",
+    "collection_in": "customer_transactions",
+    "collection_out": "spend_personality_scores",
+    "group_field": "customer",
+    "category_field": "category"
   }' \
   $BASE/public/v1/spend-personality/configs
 ```
@@ -52,15 +58,15 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "config_id": "config_id",
-    "mode": "phased"
+    "algorithm_config_id": "config_id",
+    "project_id": "project_id",
+    "week_start_day": "monday",
+    "phases": []
   }' \
   $BASE/public/v1/spend-personality/runs
 ```
 
-Modes:
-- `phased` — phased pipeline run
-- `full` — full pipeline run
+Required: `algorithm_config_id`. Optional: `running_config_id`, `project_id`, `week_start_day` (`monday` or `sunday`), `bracket_start`, `bracket_end`, `bracket_id`, `phases`, `correlation_id`. There is no `config_id` or `mode` field; the run is phased or full according to `phases` and the config.
 
 ## Compute Personality Drift
 
@@ -69,8 +75,12 @@ curl -X POST \
   -H "X-API-Key: $KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "collection": "customer_demographics",
-    "drift_type": "spend"
+    "database": "banking",
+    "demographic_collection": "customer_demographics",
+    "group_field": "customer",
+    "sources": [
+      {"collection": "spend_personality_weekly", "algorithm": "spend_personality", "interval": "weekly", "period_field": "year_week"}
+    ]
   }' \
   $BASE/public/v1/spend-personality/drift
 ```
@@ -91,6 +101,13 @@ This computes per-customer personality drift onto the customer collection.
 - `enrichment` — for enriching customer data
 - `score-customer` — for scoring customers
 
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Runs and drift write score collections.** Confirm the config and output collections with the user before starting them.
+
 ## Troubleshooting
 
 **Pipeline run fails:**
@@ -99,6 +116,6 @@ This computes per-customer personality drift onto the customer collection.
 - Ensure the credential has permissions
 
 **Drift computation fails:**
-- Verify the collection exists
-- Check that the drift type is valid
+- Verify the database and demographic collection exist
+- Check that each source names a real score collection, algorithm, interval and period field
 - Ensure the credential has write permissions
