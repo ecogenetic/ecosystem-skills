@@ -82,14 +82,15 @@ This builds a reviewable plan with clarifying questions.
   "params": {
     "name": "execute_generate",
     "arguments": {
-      "plan": "plan_id",
+      "kind": "campaign",
+      "plan": { "...": "the plan object returned by analyze_generate" },
       "confirm": true
     }
   }
 }
 ```
 
-This persists the reviewed plan.
+`plan` is the plan **object** returned by `analyze_generate`, not a plan id string. Pass `kind` from the analyze result. The call persists the reviewed plan and may return a background job id; poll it with `GET /public/v1/jobs/{job_id}`. Show the plan to the user and get a yes before sending `confirm: true`. The CLI does the same: `ecosystem generate campaign --prompt "..."` prints the plan, and only `--confirm` executes it.
 
 ## Generate Solution Template
 
@@ -107,6 +108,8 @@ This persists the reviewed plan.
   }
 }
 ```
+
+`generate_solution_template` creates a **project**, not a campaign. Omit `template_id` to list templates. Creating a project needs `confirm: true` plus the user's yes.
 
 Templates:
 - `credit` — Score applications and the book offline
@@ -149,7 +152,8 @@ This snapshots a project into a setup notebook.
   "params": {
     "name": "campaign_generation_start",
     "arguments": {
-      "prompt": "Create a campaign to recommend credit cards"
+      "mode": "net_new",
+      "initial_prompt": "Create a campaign to recommend credit cards"
     }
   }
 }
@@ -167,7 +171,7 @@ This snapshots a project into a setup notebook.
     "name": "campaign_generation_continue",
     "arguments": {
       "thread_id": "thread_id",
-      "response": "Use the banking database"
+      "message": "Use the banking database"
     }
   }
 }
@@ -184,7 +188,7 @@ This snapshots a project into a setup notebook.
   "params": {
     "name": "campaign_generation_get_draft",
     "arguments": {
-      "thread_id": "thread_id"
+      "draft_id": "draft_id"
     }
   }
 }
@@ -201,7 +205,7 @@ This snapshots a project into a setup notebook.
   "params": {
     "name": "campaign_generation_proposal",
     "arguments": {
-      "thread_id": "thread_id"
+      "draft_id": "draft_id"
     }
   }
 }
@@ -232,6 +236,13 @@ This returns the Visual Diff / Proposal Summary for a generation draft (human co
 - `campaign-manage` — for managing existing campaigns
 - `campaign-propose` — for proposing campaign updates
 - `campaign-channels` — for managing delivery channels
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Never execute a generate plan the user has not reviewed.** Stop while clarifying questions are open.
 
 ## Troubleshooting
 

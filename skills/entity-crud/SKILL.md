@@ -47,16 +47,16 @@ This returns:
 
 ### Via MCP
 
-Call `list_entities` with the collection name:
+`list_entities` takes no arguments and only lists the entity types. To list the documents in one collection, call `entity` with the collection and no `entity_id` and no `body`:
 
 ```javascript
-// MCP call
+// MCP call (read: no entity_id, no body)
 {
   "jsonrpc": "2.0",
   "id": 2,
   "method": "tools/call",
   "params": {
-    "name": "list_entities",
+    "name": "entity",
     "arguments": { "collection": "projects" }
   }
 }
@@ -100,7 +100,7 @@ Call the MCP tool `get_record`:
     "name": "get_record",
     "arguments": {
       "collection": "projects",
-      "id": "6abe1cd2..."
+      "entity_id": "6abe1cd2..."
     }
   }
 }
@@ -159,10 +159,10 @@ This returns findings, gaps, and valid links.
 
 ### Via MCP
 
-Call the MCP tool `entity` with `confirm: true`:
+The `entity` tool has no `operation` or `document` argument. The action comes from which arguments are present: `body` only creates, `entity_id` plus `body` updates, and `entity_id` without `body` deletes. Call `list_entities` first and check `generic_entity_write`; when it is false, use that collection's `write_tool` instead of `entity` (for example `save_network_selector`, `create_ontology`, or `execute_generate` for campaigns).
 
 ```javascript
-// MCP call
+// MCP call (create: body, no entity_id; requires confirm=true)
 {
   "jsonrpc": "2.0",
   "id": 7,
@@ -171,8 +171,7 @@ Call the MCP tool `entity` with `confirm: true`:
     "name": "entity",
     "arguments": {
       "collection": "projects",
-      "operation": "create",
-      "document": {
+      "body": {
         "project_id": "my_project",
         "project_type": "recommendation",
         "purpose": "My recommendation project",
@@ -210,9 +209,8 @@ Call the MCP tool `entity` with `confirm: true`:
     "name": "entity",
     "arguments": {
       "collection": "projects",
-      "operation": "update",
       "entity_id": "6abe1cd2...",
-      "document": {
+      "body": {
         "description": "Updated description"
       },
       "confirm": true
@@ -233,6 +231,8 @@ curl -X PUT \
 
 ## Delete an Entity
 
+**Warning:** `entity` with `entity_id` and no `body` is a delete. To read one record, use `get_record` (or `explain_entity`), never `entity` with only an `entity_id`. Before deleting, load the record with `get_record`, show it to the user, and get an explicit yes that names the record. The server refuses the delete unless `confirm: true` is sent, but that flag is not a substitute for the user's yes.
+
 ### Via MCP
 
 Call the MCP tool `entity` with `confirm: true`:
@@ -247,7 +247,6 @@ Call the MCP tool `entity` with `confirm: true`:
     "name": "entity",
     "arguments": {
       "collection": "projects",
-      "operation": "delete",
       "entity_id": "6abe1cd2...",
       "confirm": true
     }
@@ -302,7 +301,8 @@ Call the MCP tool `get_related` to load catalog relationships:
 
 ## MCP Tools Used
 
-- `entity` — CRUD operations (requires `confirm: true` for writes)
+- `entity` — list a collection (collection only); create (`body`); update (`entity_id` + `body`); delete (`entity_id`, no `body`). Writes require `confirm: true`
+- `get_record` — read one record by `entity_id` or `name` (read-only)
 - `list_entities` — list collections and their schemas
 - `count_records` — get record counts
 - `explain_entity` — read-only explanation
@@ -324,6 +324,13 @@ Call the MCP tool `get_related` to load catalog relationships:
 - `data-import` — for bulk CSV/JSON import
 - `ontology-query` — for natural-language data access
 - `ontology-manage` — for ontology CRUD
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Reading is not deleting.** Never pass `entity_id` to `entity` unless you mean to delete or update that record.
 
 ## Troubleshooting
 
