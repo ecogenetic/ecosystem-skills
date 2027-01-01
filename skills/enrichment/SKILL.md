@@ -19,7 +19,7 @@ Verify the connection with `GET /public/v1/health`.
 
 ## Date Enrichment
 
-Add derived date fields (year_week, day_of_week, holidays) to source fields:
+Add derived date fields (year_week, day of week, holidays) for each listed source field. `date_fields` is a comma-separated string of source field names; the derived fields are chosen by the server. `country` (default ZA) sets the public holidays. Optional `pipeline` is a JSON aggregation pipeline string used as a pre-filter:
 
 ```javascript
 // MCP call
@@ -30,9 +30,10 @@ Add derived date fields (year_week, day_of_week, holidays) to source fields:
   "params": {
     "name": "date_enrich",
     "arguments": {
+      "database": "banking",
       "collection": "customer_transactions",
-      "source_field": "transaction_date",
-      "target_fields": ["year_week", "day_of_week", "is_holiday"]
+      "date_fields": "transaction_date",
+      "country": "ZA"
     }
   }
 }
@@ -42,7 +43,7 @@ This returns a `job_id` — poll `get_enrichment_job` until complete.
 
 ## MCC Enrichment
 
-Look up merchant category codes and write spend_type, category, subcategory, description, and category_tree:
+Look up merchant category codes and write spend_type, category, subcategory, description, and category_tree. `attribute` is the MCC source field. Optional `find` (JSON filter) or `pipeline` (JSON aggregation pipeline string) limit the rows:
 
 ```javascript
 // MCP call
@@ -53,9 +54,9 @@ Look up merchant category codes and write spend_type, category, subcategory, des
   "params": {
     "name": "mcc_enrich",
     "arguments": {
+      "database": "banking",
       "collection": "customer_transactions",
-      "source_field": "mcc_code",
-      "target_fields": ["spend_type", "category", "subcategory"]
+      "attribute": "mcc_code"
     }
   }
 }
@@ -76,14 +77,16 @@ Compute per-customer personality drift onto demographic collections:
   "params": {
     "name": "personality_drift",
     "arguments": {
-      "collection": "customer_demographics",
-      "drift_type": "spend"
+      "database": "banking",
+      "demographic_collection": "customer_demographics",
+      "sources": "[{\"collection\": \"spend_personality_weekly\", \"algorithm\": \"spend_personality\", \"interval\": \"weekly\", \"period_field\": \"year_week\"}]",
+      "group_field": "customer"
     }
   }
 }
 ```
 
-This reads weekly/monthly spend and money score collections and writes a nested personality_drift object.
+`sources` is a JSON array string of `{collection, algorithm, interval, period_field}` naming the weekly/monthly spend and money score collections to read. The job writes a nested personality_drift object onto `demographic_collection`.
 
 ## Check Enrichment Job Status
 
@@ -116,6 +119,14 @@ This reads weekly/monthly spend and money score collections and writes a nested 
 - `score-customer` — for scoring customers
 - `data-import` — for importing data
 - `spend-personality` — for spend personality analysis
+
+## Rules
+
+- **Credentials stay private.** Read the key from the environment (for example `$ECOSYSTEM_API_KEY`) or the CLI config. Never print, log or paste a key or JWT into chat, files or commands.
+- **Confirm before any write.** Create, update, delete, import, train, process, run and deploy calls change the instance. Show the user what will change and get a yes in this conversation before sending `confirm: true` (MCP) or a mutating REST call.
+- **Deletes and production actions need an explicit yes** that names the record, job or campaign.
+- **Enrichment jobs write new fields onto collections.** Confirm the database, collection and source fields with the user before queueing a job.
+- **Prompt Enrichment** (`test_prompt_enrichment`, `run_prompt_enrichment`) is not covered here yet; both need `confirm: true`.
 
 ## Troubleshooting
 
